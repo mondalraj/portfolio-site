@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const pages = ["/", "/work", "/projects", "/blogs", "/contact"];
+const pages = ["/", "/work", "/projects", "/blogs"];
 
 for (const path of pages) {
   test(`${path} loads cleanly, fits the screen and is accessible`, async ({ page }) => {
@@ -74,34 +74,33 @@ test("outcomes are all readable without JavaScript", async ({ browser, baseURL }
   await context.close();
 });
 
-test("contact form sends, and keeps the message when sending fails", async ({ page }) => {
-  let status = 500;
-  let sent: Record<string, unknown> = {};
-  await page.route("https://api.emailjs.com/**", async (route) => {
-    sent = route.request().postDataJSON();
-    await route.fulfill({
-      status,
-      body: "x",
-      headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "*" },
-    });
+test("nothing on the site offers a way to make contact or leave it", async ({ page, request }) => {
+  expect((await request.get("/contact")).status()).toBe(404);
+  const assets = new Set<string>();
+  page.on("response", (response) => {
+    if (/javascript|json|x-component/.test(response.headers()["content-type"] ?? ""))
+      assets.add(response.url());
   });
-  await page.goto("/contact");
-  const button = page.getByRole("button", { name: "Send message" });
-  await button.click();
-  expect(sent).toEqual({});
-
-  await page.getByLabel("Your name").fill("Ada");
-  await page.getByLabel("Your email").fill("ada@example.com");
-  await page.getByLabel("Message").fill("Hello");
-  await button.click();
-  await expect(page.locator(".form-status")).toContainText("didn’t send");
-  await expect(page.getByLabel("Message")).toHaveValue("Hello");
-
-  status = 200;
-  await button.click();
-  await expect(page.locator(".form-status")).toContainText("Message sent");
-  await expect(page.getByLabel("Message")).toHaveValue("");
-  expect(sent.template_params).toEqual({ name: "Ada", email: "ada@example.com", message: "Hello" });
+  const forbidden =
+    /mailto:|tel:|linkedin|github\.com|hashnode|calendly|emailjs|gmail|youtube|drive\.google|x\.com\/|twitter\.com\//i;
+  for (const path of pages) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await expect(page.locator("form, input, textarea, iframe")).toHaveCount(0);
+    const outside = await page
+      .locator("a[href]")
+      .evaluateAll((nodes) =>
+        (nodes as HTMLAnchorElement[])
+          .filter((node) => node.origin !== location.origin)
+          .map((node) => node.href),
+      );
+    expect(outside).toEqual([]);
+    expect(await (await request.get(path)).text()).not.toMatch(forbidden);
+  }
+  // Framework code mentions some sites by name, so look for real addresses here.
+  const forbiddenInScripts =
+    /mailto:|linkedin\.com|github\.com\/mondal|hashnode|calendly|emailjs|@gmail/i;
+  for (const url of assets)
+    expect(await (await request.get(url)).text(), url).not.toMatch(forbiddenInScripts);
 });
 
 test("tagged links are tracked once, plain visits are not", async ({ page }) => {
@@ -112,8 +111,8 @@ test("tagged links are tracked once, plain visits are not", async ({ page }) => 
   });
   await page.goto("/work", { waitUntil: "networkidle" });
   expect(bodies).toEqual([]);
-  await page.goto("/?source=linkedin", { waitUntil: "networkidle" });
-  expect(bodies).toEqual([{ source: "linkedin" }]);
+  await page.goto("/?source=newsletter", { waitUntil: "networkidle" });
+  expect(bodies).toEqual([{ source: "newsletter" }]);
 });
 
 test("tracking endpoint rejects foreign and malformed requests", async ({ request }) => {

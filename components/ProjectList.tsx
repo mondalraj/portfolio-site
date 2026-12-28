@@ -21,16 +21,6 @@ export function ProjectList({
           <Heading>{project.title}</Heading>
           <p>{project.description}</p>
           <p className="quiet">{project.stack}</p>
-          <p className="link-row">
-            {project.demo && (
-              <a href={project.demo}>
-                Open {project.title}
-              </a>
-            )}
-            <a href={project.code}>
-              Read the code<span className="sr-only"> for {project.title}</span>
-            </a>
-          </p>
         </li>
       ))}
     </ul>

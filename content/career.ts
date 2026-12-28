@@ -1,7 +1,7 @@
 export type Role = {
   title: string;
+  /** First letters only. Never put the full name here. */
   company: string;
-  place: string;
   period: string;
   summary: string;
   points: string[];
@@ -10,8 +10,7 @@ export type Role = {
 export const career: Role[] = [
   {
     title: "Senior Software Engineer",
-    company: "Simply Jet",
-    place: "Lausanne, Switzerland",
+    company: "Sim",
     period: "Jan 2026 to now",
     summary:
       "Own product strategy, roadmap and delivery for an AI-powered private aviation platform with more than 2,000 daily users.",
@@ -23,8 +22,7 @@ export const career: Role[] = [
   },
   {
     title: "Software Engineer",
-    company: "Simply Jet",
-    place: "Lausanne, Switzerland",
+    company: "Sim",
     period: "Sep 2022 to Dec 2025",
     summary:
       "Rebuilt the company website and admin dashboard, then the data and infrastructure underneath them.",
@@ -39,8 +37,7 @@ export const career: Role[] = [
   },
   {
     title: "Software Engineer Intern",
-    company: "Simply Jet",
-    place: "Lausanne, Switzerland",
+    company: "Sim",
     period: "Mar 2022 to Aug 2022",
     summary: "Built internal tools for brokers, admin and marketing.",
     points: [
@@ -50,8 +47,7 @@ export const career: Role[] = [
   },
   {
     title: "MERN Stack Developer Mentor",
-    company: "MyWays",
-    place: "Delhi, India",
+    company: "My",
     period: "May 2023 to Jun 2024",
     summary: "Taught full-stack development to more than 200 students.",
     points: [
@@ -61,16 +57,14 @@ export const career: Role[] = [
   },
   {
     title: "Software Engineer Intern",
-    company: "Tally Solutions",
-    place: "Bengaluru, India",
+    company: "Tal",
     period: "Oct 2022 to Jan 2023",
     summary: "Built a Windows app for tagging files so they’re easier to find.",
     points: ["Written in C# with .NET Windows Forms and SQLite."],
   },
   {
     title: "Full Stack Developer",
-    company: "ConvertML",
-    place: "Illinois, US",
+    company: "Con",
     period: "Jan 2022 to Mar 2022",
     summary: "Built a freelancing platform, from sign-in to payment.",
     points: [
@@ -80,8 +74,7 @@ export const career: Role[] = [
   },
   {
     title: "Full Stack Development Mentor",
-    company: "The 10x Academy",
-    place: "Hyderabad, India",
+    company: "10",
     period: "Dec 2021 to Apr 2022",
     summary: "Mentored more than 100 students becoming full-stack developers.",
     points: [
@@ -92,13 +85,13 @@ export const career: Role[] = [
 
 export const education = {
   degree: "BTech, Information Technology",
-  school: "Guru Gobind Singh Indraprastha University, New Delhi",
+  school: "Gur",
   period: "2020 to 2024",
   grade: "CGPA 9.5 out of 10",
   awards: [
-    "First runner-up, Incubate IND hackathon, powered by GitHub",
-    "Second runner-up, Tally CodeBrewers national hackathon",
-    "Top 8 of 50 teams, Hack-o-uplift hackathon, powered by Devfolio",
+    "First runner-up, hackathon for student builders",
+    "Second runner-up, national student hackathon",
+    "Top 8 of 50 teams, open hackathon",
   ],
 };
 

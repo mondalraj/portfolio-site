@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** Records visits from tagged links such as /?source=linkedin. */
+/** Records visits from tagged links such as /?source=newsletter. */
 export function SourceTracker() {
   useEffect(() => {
     const source = new URLSearchParams(window.location.search).get("source");

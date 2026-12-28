@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   return (
     <div className="wrap page">
       <h1>Projects</h1>
-      <p className="lede">Things I built outside work, all with public code.</p>
+      <p className="lede">Things I built outside work.</p>
       <ProjectList projects={projects} />
     </div>
   );

@@ -37,7 +37,7 @@ export function Cabin({ outcomes }: { outcomes: Outcome[] }) {
           <div
             className="seats"
             role="tablist"
-            aria-label="Product outcomes at Simply Jet"
+            aria-label="Product outcomes"
             onKeyDown={onKeyDown}
           >
             {outcomes.map((outcome, index) => (

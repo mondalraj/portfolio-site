@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Cabin } from "@/components/Cabin";
+import { Company } from "@/components/Company";
 import { ProjectList } from "@/components/ProjectList";
 import { career, toolkit } from "@/content/career";
 import { outcomes } from "@/content/outcomes";
@@ -13,15 +14,7 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   url: site.url,
-  image: `${site.url}${portrait.src}`,
   jobTitle: "Senior Software Engineer",
-  worksFor: {
-    "@type": "Organization",
-    name: "Simply Jet",
-    url: "https://simply-jet.ch",
-  },
-  alumniOf: "Guru Gobind Singh Indraprastha University",
-  sameAs: [site.linkedin, site.github, site.blog],
 };
 
 export default function Home() {
@@ -42,16 +35,15 @@ export default function Home() {
           <h1>I decide what to build, then help build it.</h1>
           <p className="lede">
             I’m Rajib Mondal, a senior software engineer who owns product
-            strategy, roadmap and delivery at Simply Jet, a private aviation
-            company in Lausanne.
+            strategy, roadmap and delivery for a private aviation platform.
           </p>
           <div className="actions">
-            <a className="button" href={site.calendar}>
-              Book a 30-minute call
-            </a>
-            <a className="button button-plain" href={site.linkedin}>
-              See my LinkedIn
-            </a>
+            <Link className="button" href="/work">
+              See my work
+            </Link>
+            <Link className="button button-plain" href="/projects">
+              See my projects
+            </Link>
           </div>
         </div>
         <div className="porthole">
@@ -71,7 +63,7 @@ export default function Home() {
         <h2>A product mind with an engineer’s hands</h2>
         <div className="prose">
           <p>
-            Four years at Simply Jet put me between engineering and the rest of
+            Four years at <Company hint="Sim" /> put me between engineering and the rest of
             the business. I work with leadership, sales, marketing, finance and
             operations to find the real problem, choose what’s worth building
             and measure whether it worked.
@@ -100,7 +92,7 @@ export default function Home() {
             {career.slice(0, 4).map((role) => (
               <li key={role.period}>
                 <h3>
-                  {role.title}, {role.company}
+                  {role.title}, <Company hint={role.company} />
                 </h3>
                 <p className="quiet">{role.period}</p>
                 <p>{role.summary}</p>

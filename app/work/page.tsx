@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { Company } from "@/components/Company";
 import { career, education } from "@/content/career";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Rajib Mondal's work history: product and engineering at Simply Jet, mentoring, and education.",
+    "Rajib Mondal's work history: product, engineering, mentoring, and education.",
 };
 
 export default function WorkPage() {
@@ -12,7 +13,7 @@ export default function WorkPage() {
     <div className="wrap page">
       <h1>Work</h1>
       <p className="lede">
-        From intern to owning the roadmap at Simply Jet, with teaching along the
+        From intern to owning the roadmap, with teaching along the
         way.
       </p>
       <ul className="history">
@@ -21,7 +22,7 @@ export default function WorkPage() {
             <div>
               <h2>{role.title}</h2>
               <p>
-                {role.company}, {role.place}
+                <Company hint={role.company} />
               </p>
               <p className="quiet">{role.period}</p>
             </div>
@@ -38,7 +39,9 @@ export default function WorkPage() {
         <li className="split">
           <div>
             <h2>{education.degree}</h2>
-            <p>{education.school}</p>
+            <p>
+              <Company hint={education.school} />
+            </p>
             <p className="quiet">{education.period}</p>
           </div>
           <div className="prose">

@@ -18,10 +18,10 @@ export default function WritingPage() {
   return (
     <div className="wrap page">
       <h1>Writing</h1>
-      <p className="lede">Articles and a video for developers.</p>
+      <p className="lede">Topics I’ve written and spoken about for developers.</p>
       <ul className="history">
         {writing.map((item) => (
-          <li key={item.url} className="split">
+          <li key={item.title} className="split">
             <p className="quiet">
               {item.kind},{" "}
               <time dateTime={item.date}>
@@ -30,7 +30,7 @@ export default function WritingPage() {
             </p>
             <div>
               <h2>
-                <a href={item.url}>{item.title}</a>
+                {item.title}
               </h2>
               <p>{item.description}</p>
             </div>

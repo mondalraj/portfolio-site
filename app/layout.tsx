@@ -41,39 +41,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <footer className="footer">
-          <div className="wrap footer-inner">
-            <div>
-              <h2>Have a product problem worth solving?</h2>
-              <p>
-                Tell me what you’re building and where it’s stuck. I’m exploring
-                technical product manager roles.
-              </p>
-              <div className="actions">
-                <a className="button button-light" href={site.calendar}>
-                  Book a 30-minute call
-                </a>
-                <Link className="button button-outline" href="/contact">
-                  Send a message
-                </Link>
-              </div>
-            </div>
-            <ul className="footer-links">
-              {site.email && (
-                <li>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </li>
-              )}
-              <li>
-                <a href={site.linkedin}>LinkedIn</a>
-              </li>
-              <li>
-                <a href={site.github}>GitHub</a>
-              </li>
-              <li>
-                <a href={site.blog}>Hashnode</a>
-              </li>
-            </ul>
-          </div>
+          <p className="wrap">{site.name}</p>
         </footer>
         <SourceTracker />
       </body>
