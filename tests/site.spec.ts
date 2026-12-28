@@ -82,7 +82,7 @@ test("nothing on the site offers a way to make contact or leave it", async ({ pa
       assets.add(response.url());
   });
   const forbidden =
-    /mailto:|tel:|linkedin|github\.com|hashnode|calendly|emailjs|gmail|youtube|drive\.google|x\.com\/|twitter\.com\//i;
+    /rajib|mailto:|tel:|linkedin|github\.com|hashnode|calendly|emailjs|gmail|youtube|drive\.google|x\.com\/|twitter\.com\//i;
   for (const path of pages) {
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.locator("form, input, textarea, iframe")).toHaveCount(0);
@@ -98,7 +98,7 @@ test("nothing on the site offers a way to make contact or leave it", async ({ pa
   }
   // Framework code mentions some sites by name, so look for real addresses here.
   const forbiddenInScripts =
-    /mailto:|linkedin\.com|github\.com\/mondal|hashnode|calendly|emailjs|@gmail/i;
+    /rajib|mailto:|linkedin\.com|github\.com\/mondal|hashnode|calendly|emailjs|@gmail/i;
   for (const url of assets)
     expect(await (await request.get(url)).text(), url).not.toMatch(forbiddenInScripts);
 });

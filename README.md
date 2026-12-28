@@ -1,4 +1,4 @@
-# Rajib Mondal's portfolio
+# Mondal's portfolio
 
 The source of [mondalventures.online](https://mondalventures.online), built with Next.js. Every page is static; the only server code records visits from tagged links.
 
@@ -21,7 +21,7 @@ All text lives in `content/`:
 - `projects.ts`: side projects
 - `writing.ts`: articles and videos
 
-The site deliberately shows no contact details, external links or full employer names. `npm test` checks for the first two. Store only the first letters of an employer in `career.ts`.
+The site deliberately shows no first name, photo, contact details, external links or full employer names. `npm test` checks for the name, contact details and links. Store only the first letters of an employer in `career.ts`.
 
 ## Check it
 

@@ -4,7 +4,7 @@ import { writing } from "@/content/writing";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Articles and videos by Rajib Mondal on system design, full-stack development and hackathons.",
+    "Articles and videos by Mondal on system design, full-stack development and hackathons.",
 };
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {

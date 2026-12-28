@@ -5,7 +5,7 @@ import { projects } from "@/content/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Side projects by Rajib Mondal, including a resume builder and a developer community.",
+    "Side projects by Mondal, including a resume builder and a developer community.",
 };
 
 export default function ProjectsPage() {

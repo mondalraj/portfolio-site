@@ -104,9 +104,13 @@ main:focus { outline: none; }
 
 .hero { display: grid; gap: 2.5rem; align-items: center; padding-block: clamp(2rem, 3.5vw, 3rem) clamp(2.5rem, 4vw, 3.5rem); }
 
-/* Portrait framed like a cabin window. */
-.porthole { width: 8.5rem; padding: 0.625rem; border-radius: 4.5rem; background: var(--white); }
-.porthole img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4rem; }
+.sky-windows { display: block; width: 11rem; height: auto; }
+.blob { transform-box: fill-box; transform-origin: 46% 54%; animation: turn 24s linear infinite; }
+.blob-slow { animation-duration: 38s; animation-direction: reverse; }
+.drift { animation: drift 26s linear infinite; }
+.drift-slow { animation-duration: 60s; }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes drift { to { transform: translateX(-300px); } }
 
 .cabin { padding-bottom: clamp(3rem, 6vw, 5rem); background: var(--sky); overflow-x: clip; }
 .cabin-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 1.25rem; }
@@ -212,8 +216,7 @@ main:focus { outline: none; }
 @media (min-width: 760px) {
   .split { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
   .hero { grid-template-columns: minmax(0, 1fr) auto; }
-  .porthole { width: clamp(11rem, 18vw, 15rem); border-radius: 7.5rem; }
-  .porthole img { border-radius: 7rem; }
+  .sky-windows { width: clamp(13rem, 21vw, 18rem); }
   .panel { grid-template-columns: 4fr 4fr 4fr; }
   .projects { grid-template-columns: 1fr 1fr; }
 }

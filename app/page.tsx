@@ -1,13 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Cabin } from "@/components/Cabin";
 import { Company } from "@/components/Company";
 import { ProjectList } from "@/components/ProjectList";
+import { SkyWindows } from "@/components/SkyWindows";
 import { career, toolkit } from "@/content/career";
 import { outcomes } from "@/content/outcomes";
 import { projects } from "@/content/projects";
 import { site } from "@/content/site";
-import portrait from "@/public/images/rajib-mondal.jpeg";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -34,7 +33,7 @@ export default function Home() {
         <div>
           <h1>I decide what to build, then help build it.</h1>
           <p className="lede">
-            I’m Rajib Mondal, a senior software engineer who owns product
+            I’m Mondal, a senior software engineer who owns product
             strategy, roadmap and delivery for a private aviation platform.
           </p>
           <div className="actions">
@@ -46,9 +45,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <div className="porthole">
-          <Image src={portrait} alt="Rajib Mondal" sizes="240px" preload />
-        </div>
+        <SkyWindows />
       </section>
 
       <section className="cabin" aria-labelledby="outcomes">

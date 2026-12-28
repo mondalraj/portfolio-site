@@ -5,7 +5,7 @@ import { career, education } from "@/content/career";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Rajib Mondal's work history: product, engineering, mentoring, and education.",
+    "Mondal's work history: product, engineering, mentoring, and education.",
 };
 
 export default function WorkPage() {
