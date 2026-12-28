@@ -123,3 +123,9 @@ test("tracking endpoint rejects foreign and malformed requests", async ({ reques
   expect((await post({})).status()).toBe(400);
   expect((await request.get("/api/track-pagevisit")).status()).toBe(405);
 });
+
+test("photos from earlier versions are not served", async ({ request }) => {
+  const old = "/_next/static/immutable/media/old-photo.abc123.jpeg";
+  for (const url of [old, `/_next/image?url=${encodeURIComponent(old)}&w=640&q=75`])
+    expect((await request.get(url)).status(), url).toBe(410);
+});
