@@ -1,50 +1,31 @@
 {
   "name": "portfolio-site",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "playwright test"
   },
   "dependencies": {
-    "@emailjs/browser": "^3.10.0",
-    "@emotion/react": "^11.10.5",
-    "@emotion/server": "^11.10.0",
-    "@langchain/anthropic": "^0.1.17",
-    "@langchain/cohere": "^0.0.8",
-    "@langchain/community": "^0.0.56",
-    "@langchain/core": "^0.1.62",
-    "@langchain/openai": "^0.0.28",
-    "@mantine/carousel": "^5.9.5",
-    "@mantine/core": "^5.9.5",
-    "@mantine/hooks": "^5.9.5",
-    "@mantine/modals": "^5.9.5",
-    "@mantine/next": "^5.9.5",
-    "@mantine/nprogress": "^5.9.5",
-    "@next/font": "13.1.1",
-    "@studio-freight/lenis": "^1.0.42",
-    "@supabase/supabase-js": "^2.43.1",
-    "@types/node": "18.11.18",
-    "@types/react": "18.0.26",
-    "@types/react-dom": "18.0.10",
-    "axios": "^1.7.7",
-    "cohere-ai": "^7.9.5",
-    "embla-carousel-react": "^7.0.5",
-    "eslint": "8.31.0",
-    "eslint-config-next": "13.1.1",
-    "framer-motion": "^8.0.2",
-    "googleapis": "^126.0.1",
-    "langchain": "^0.1.37",
-    "next": "13.1.1",
-    "notiflix": "^3.2.6",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
-    "react-icons": "^4.7.1",
-    "typescript": "4.9.4"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tabler/icons": "^1.119.0"
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "^5.9.3"
   }
 }
